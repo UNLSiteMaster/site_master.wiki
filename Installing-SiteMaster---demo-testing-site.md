@@ -30,4 +30,21 @@ Everything after this step is optional.
 
 ## Step 4: Set up an system admin (optional)
 
-//TODO.
+There are two system roles for users.
+
+* `USER` - can only manage the sites that they are members of
+* `ADMIN` - can manage any site and skip verification workflows
+
+To make some an admin, follow these steps:
+
+_These steps assume that you are using a terminal and that the vagrant box is already running._
+
+1. In the `vagrant/dev` directory, type `vagrant ssh` to ssh into the vagrant box
+2. Type `cd /var/www/html` to move to the root directory of the project
+3. Run `php scripts/edit_user.php list` to list all users so that you can correctly identify the `uid` and `provider` that you want to edit.
+4. Run `php scripts/edit_user.php (UID) (PROVIDER) role ADMIN` to change a users role to admin.
+
+example:
+```
+php scripts/edit_user.php 9999999999999999 Google role ADMIN
+```
