@@ -4,13 +4,13 @@ SiteMaster requires a background daemon process to handle the queue of pages to 
 This guide assumes that you are using the provided vagrant box and are ssh'd into the box.
 
 ### See the the daemon is running
-sudo status sitemaster
+`sudo status sitemaster`
 
 ### Start the daemon
-sudo start sitemaster
+`sudo start sitemaster`
 
 ### Stop the daemon
-sudo stop sitemaster
+`sudo stop sitemaster`
 
 ### Restart the daemon
-sudo restart sitemaster
+`sudo restart sitemaster`
