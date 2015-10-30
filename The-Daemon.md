@@ -14,3 +14,11 @@ This guide assumes that you are using the provided vagrant box and are ssh'd int
 
 ### Restart the daemon
 `sudo restart sitemaster`
+
+## Installing the daemon
+Different distributions of linux require different daemon configuration files, but they should all be fairly similar in that they just need to:
+
+1. Run scripts/daemon.php
+2. Auto-restart if the script fails (the script will trigger restarts itself to help with performance)
+
+See the [upstart config](https://github.com/UNLSiteMaster/site_master/blob/master/scripts/example-upstart.conf) as an example.
