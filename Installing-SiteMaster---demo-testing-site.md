@@ -14,7 +14,7 @@ Run `git clone https://github.com/UNLSiteMaster/site_master.git` in your desired
 
 ## Step 2: Vagrant up
 
-Once you have those tools installed, all you need to do is open a terminal, navigate to to the folder that SiteMaster is checked out in, and run `vagrant up`.  This process can take some time.
+Once you have those tools installed, all you need to do is open a terminal, navigate to to the folder that SiteMaster is checked out in, go to the `vagrant/dev` subfolder, and run `vagrant up`.  This process can take some time.
 
 ## Step 3: Make sure it works!
 
