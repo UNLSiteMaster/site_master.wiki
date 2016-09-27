@@ -53,9 +53,13 @@ php scripts/edit_user.php 9999999999999999 Google role ADMIN
 There are two levels of tests. The sitemaster project has its own test suite located in the `tests` directory, and all plugins should have their own tests located in the plugin's `tests` directory.
 
 To run sitemaster tests:
+```
 php vendor/bin/phpunit --bootstrap tests/init.php tests
+```
 
 To run plugin tests
+```
 php vendor/bin/phpunit --bootstrap tests/init.php plugins/your_plugin/tests
+```
 
 Note: plugins and their tests depend on the sitemaster project, so sitemaster *must* be installed for a plugin's tests to run. The plugin should also be installed and configured so that database integration tests (if present) will also work.
