@@ -1,0 +1,74 @@
+This document outlines the manual install process
+
+#Step 1: Set up the server
+Server Requirements
+* php 5.4 or greater, php7 is highly recommended
+* MySQL, 5.7 is recommended
+* Unix environment (not tested on windows)
+* git
+* apache
+* composer (php package manager)
+
+The following php extensions are required
+* cli
+* intl
+* tidy
+* mbstring
+
+# Step 2: Download SiteMaster
+Clone the SiteMaster repo found at `https://github.com/UNLSiteMaster/site_master.git` into a directory that is accessibile by apache, probably the document root for the domain that you want SiteMaster to be located at
+
+# Step 3: Copy and edit configuration files
+From the root of the SiteMaster project, run the following commands from command line:
+* run `cp sample.htaccess .htaccess`
+* run `cp config.sample.php config.inc.php`
+
+Now, you may want to edit both `.htaccess` and `config.inc.php` for your environment. If your install is located in a subdirectory like `yourdomain.com/sitemaster/` you will need to change the `RewriteBase` in `.htaccess` to include the path.
+
+Edit `config.inc.php`, be sure to include details about your base URL (if different), database settings, and test database settings.
+
+# Step 4: run the install process
+* run `git submodule init && git submodule update`
+* run `composer install`
+* run `php scripts install.php`
+
+
+# Step 5: Make sure it works!
+Go to the URL for the install and make sure it is functioning.
+
+At this point, the SiteMaster should be functional, but authentication needs to be configured. By default, SiteMaster uses Google for its authentication, but you can configure it to use CAS or any other method.
+
+# Step 6: Configure authentication
+
+To configure the google authentication, follow the guide found here: [https://github.com/UNLSiteMaster/site_master/tree/master/plugins/auth_google](https://github.com/UNLSiteMaster/site_master/tree/master/plugins/auth_google)
+
+Everything after this step is optional.
+
+# Step 7:  Set up an system admin (optional)
+
+There are two system roles for users.
+
+* USER - can only manage the sites that they are members of
+* ADMIN - can manage any site and skip verification workflows
+
+To make some an admin, follow these steps:
+
+These steps assume that you are using a terminal and that the vagrant box is already running.
+
+Run php `scripts/edit_user.php` list to list all users so that you can correctly identify the uid and provider that you want to edit.
+Run php `scripts/edit_user.php` (UID) (PROVIDER) role ADMIN to change a users role to admin.
+example:
+
+```
+php scripts/edit_user.php 9999999999999999 Google role ADMIN
+```
+
+# Step 8:  Run tests
+Ensure that everything is working by running tests.
+
+There are two levels of tests. The sitemaster project has its own test suite located in the tests directory, and all plugins should have their own tests located in the plugin's tests directory.
+
+To run all tests:
+```
+php vendor/bin/phpunit
+```
