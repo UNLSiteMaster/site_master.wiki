@@ -8,6 +8,7 @@ Server Requirements
 * git
 * apache
 * composer (php package manager)
+* phantomjs2 (required for headless testing)
 
 The following php extensions are required
 * cli
