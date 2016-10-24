@@ -48,5 +48,19 @@ Each metric can define their own tests. These tests are wrapped in a `try...catc
 ## Access phantomjs tests
 The `Metric::scan` method for your plugin is where the logic for logging marks goes. Inside this method you can access `$this->phantomjs_results` to get access to the results returned by your phantomjs tests. The results from phantomjs are converted to json, passed back to php, and decoded as an array to `$this->phantomjs_results`.
 
+## Testing
+As with everything, it is important to test your code. You can test your phantomjs code by extending the `SiteMaster\Core\DBTests\AbstractMetricDBTest` class and returning your `Plugin` class in the test's `getPlugin()` method. This will change the testing environment of SiteMaster to include just your plugin during the test's execution.
+
+TODO: link to the metric_axe test as an example once it is complete.
+
 ## Example
 TODO: Link to an example, probably the `example` plugin in the core project. This will have to wait until it is merged.
+
+## Configuration
+You can set several options via `SiteMaster\Core\Config::set()` to customize phantomjs execution
+
+* `PATH_PHANTOMJS` - the system path to the phantomjs executable. Defaults to `phantomjs` to use the current system include path.
+* `PHANTOMJS_WIDTH` - width in pixels of the phantomjs renderer, defaults to 480 (mobile)
+* `PHANTOMJS_HEIGHT` - height in pixels of the phantomjs renderer, defaults to 800
+* `PHANTOMJS_WAIT` - time in milliseconds to wait before executing tests, defaults to 100. Useful if you want to wait for the page to load and JS to execute before running tests. Ideally we would wait on a browser event, but phantomjs doesn't allow that.
+
