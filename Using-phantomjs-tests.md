@@ -1,4 +1,4 @@
-[phantomjs](http://phantomjs.org/) is a headless browser and allows SiteMaster to run tests against a fully rendered webpage. Phantomjs tests are written in javascript. Please review the [phantomjs documentation](http://phantomjs.org/documentation/) before creating tests.
+[phantomjs](http://phantomjs.org/) is a headless browser and allows SiteMaster to run tests against a fully rendered webpage (js+css) instead of just the raw DOM tree that PHP can parse. Phantomjs tests are written in javascript. Please review the [phantomjs documentation](http://phantomjs.org/documentation/) before creating tests.
 
 Sitemaster will run one phantomjs request for every webpage that is scanned. Each metric can add its own tests to the phantomjs request, thus reducing the number of times SiteMaster might have to hit a scanned webpage.
 
