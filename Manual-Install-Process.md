@@ -2,13 +2,13 @@ This document outlines the manual install process
 
 #Step 1: Set up the server
 Server Requirements
-* php 5.4 or greater, php7 is highly recommended
+* php php7
 * MySQL, 5.7 is recommended
 * Unix environment (not tested on windows)
 * git
 * apache
 * composer (php package manager)
-* phantomjs2 (required for headless testing)
+* node (v7 and greater recommended) and npm
 
 The following php extensions are required
 * cli
@@ -16,8 +16,10 @@ The following php extensions are required
 * tidy
 * mbstring
 
+Note that the linux `timeout` command is also required for headless testing. This should be available on most servers, but is not available on Mac. To install on Mac you can run `brew install coreutils` and then `ln -s /usr/local/bin/gtimeout /usr/local/bin/timeout` to make it available to php.
+
 # Step 2: Download SiteMaster
-Clone the SiteMaster repo found at `https://github.com/UNLSiteMaster/site_master.git` into a directory that is accessibile by apache, probably the document root for the domain that you want SiteMaster to be located at
+Clone the SiteMaster repo found at `https://github.com/UNLSiteMaster/site_master.git` into a directory that is accessible by apache, probably the document root for the domain that you want SiteMaster to be located at
 
 # Step 3: Copy and edit configuration files
 From the root of the SiteMaster project, run the following commands from command line:
@@ -31,6 +33,7 @@ Edit `config.inc.php`, be sure to include details about your base URL (if differ
 # Step 4: run the install process
 * run `git submodule init && git submodule update`
 * run `composer install`
+* run `npm install`
 * run `php scripts install.php`
 
 
