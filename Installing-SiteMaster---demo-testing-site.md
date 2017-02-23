@@ -1,3 +1,9 @@
+**IMPORTANT:** This method of installing is no longer maintained and may not work. Please do a [manual install](https://github.com/UNLSiteMaster/site_master/wiki/Manual-Install-Process) instead.
+
+
+***
+
+
 This guide will help you install SiteMaster for testing, development, and/or demo purposes. It is not recommended to run install SiteMaster in a production environment with this method.
 
 ## Step 1: Install required software
