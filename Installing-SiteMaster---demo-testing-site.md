@@ -1,4 +1,9 @@
+--
+--
 **IMPORTANT:** This method of installing is no longer maintained and may not work. Please do a [manual install](https://github.com/UNLSiteMaster/site_master/wiki/Manual-Install-Process) instead.
+--
+--
+
 
 
 ***
