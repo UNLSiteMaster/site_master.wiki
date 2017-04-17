@@ -76,3 +76,6 @@ To run all tests:
 ```
 php vendor/bin/phpunit
 ```
+
+# Step 9: The daemon
+SiteMaster requires a background script to process the scan queue. This script can be ran with the following command: `php scripts/daemon.php`. For more details about this, [See our page about the daemon](https://github.com/UNLSiteMaster/site_master/wiki/The-Daemon).
