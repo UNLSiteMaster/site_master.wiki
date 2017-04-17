@@ -28,7 +28,7 @@ From the root of the SiteMaster project, run the following commands from command
 
 Now, you may want to edit both `.htaccess` and `config.inc.php` for your environment. If your install is located in a subdirectory like `yourdomain.com/sitemaster/` you will need to change the `RewriteBase` in `.htaccess` to include the path.
 
-Edit `config.inc.php`, be sure to include details about your base URL (if different), database settings, and test database settings.
+Edit `config.inc.php`, be sure to include details about your base URL (if different), database settings, and test database settings. See the [groups documentation](https://github.com/UNLSiteMaster/site_master/wiki/Groups) for details on how to configure groups of similar websites.
 
 # Step 4: run the install process
 * run `git submodule init && git submodule update`
