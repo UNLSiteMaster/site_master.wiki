@@ -21,7 +21,10 @@ Note that the linux `timeout` command is also required for headless testing. Thi
 # Step 2: Download SiteMaster
 Clone the SiteMaster repo found at `https://github.com/UNLSiteMaster/site_master.git` into a directory that is accessible by apache, probably the document root for the domain that you want SiteMaster to be located at
 
-# Step 3: Copy and edit configuration files
+# Step 3: Create a MySQL database
+Create a database named `sitemaster`. Default character set should be `utf8` and collation should be `utf8_unicode_ci`. Some tables that need case sensitivity will be created as `utf8_bin`.
+
+# Step 4: Copy and edit configuration files
 From the root of the SiteMaster project, run the following commands from command line:
 * run `cp sample.htaccess .htaccess`
 * run `cp config.sample.php config.inc.php`
@@ -30,25 +33,25 @@ Now, you may want to edit both `.htaccess` and `config.inc.php` for your environ
 
 Edit `config.inc.php`, be sure to include details about your base URL (if different), database settings, and test database settings. See the [groups documentation](https://github.com/UNLSiteMaster/site_master/wiki/Groups) for details on how to configure groups of similar websites.
 
-# Step 4: run the install process
+# Step 5: run the install process
 * run `git submodule init && git submodule update`
 * run `composer install`
 * run `npm install`
 * run `php scripts install.php`
 
 
-# Step 5: Make sure it works!
+# Step 6: Make sure it works!
 Go to the URL for the install and make sure it is functioning.
 
 At this point, the SiteMaster should be functional, but authentication needs to be configured. By default, SiteMaster uses Google for its authentication, but you can configure it to use CAS or any other method.
 
-# Step 6: Configure authentication
+# Step 7: Configure authentication
 
 To configure the google authentication, follow the guide found here: [https://github.com/UNLSiteMaster/site_master/tree/master/plugins/auth_google](https://github.com/UNLSiteMaster/site_master/tree/master/plugins/auth_google)
 
 Everything after this step is optional.
 
-# Step 7:  Set up an system admin (optional)
+# Step 8:  Set up an system admin (optional)
 
 There are two system roles for users.
 
@@ -67,7 +70,7 @@ example:
 php scripts/edit_user.php 9999999999999999 Google role ADMIN
 ```
 
-# Step 8:  Run tests
+# Step 9:  Run tests
 Ensure that everything is working by running tests.
 
 There are two levels of tests. The sitemaster project has its own test suite located in the tests directory, and all plugins should have their own tests located in the plugin's tests directory.
@@ -77,5 +80,5 @@ To run all tests:
 php vendor/bin/phpunit
 ```
 
-# Step 9: The daemon
+# Step 10: The daemon
 SiteMaster requires a background script to process the scan queue. This script can be ran with the following command: `php scripts/daemon.php`. For more details about this, [See our page about the daemon](https://github.com/UNLSiteMaster/site_master/wiki/The-Daemon).
