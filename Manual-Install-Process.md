@@ -2,7 +2,7 @@ This document outlines the manual install process
 
 #Step 1: Set up the server
 Server Requirements
-* php php7
+* php7
 * MySQL, 5.7 is recommended
 * Unix environment (not tested on windows)
 * git
