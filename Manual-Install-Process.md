@@ -37,7 +37,7 @@ Edit `config.inc.php`, be sure to include details about your base URL (if differ
 * run `git submodule init && git submodule update`
 * run `composer install`
 * run `npm install`
-* run `php scripts install.php`
+* run `php scripts/install.php`
 
 
 # Step 6: Make sure it works!
