@@ -39,6 +39,28 @@ Edit `config.inc.php`, be sure to include details about your base URL (if differ
 * run `npm install`
 * run `php scripts/install.php`
 
+# Step 6: install packages for the headless browser
+
+This project uses nightmarejs for a headless browser. This will require that several packages be installed on the server in order to work.
+
+## ubuntu
+(unknown, see centos as a reference)
+
+## centos
+Required system libraries and commands to install on centos
+* sudo yum install xorg-x11-server-Xvfb
+* sudo yum install gtk2
+* sudo yum install libXtst
+* sudo yum install libXScrnSaver
+* sudo yum install GConf2
+* sudo yum install alsa-lib
+* sudo yum install xorg-x11-fonts
+ * I didn’t see a specific error which indicated that this package needed to be installed. I ended up diving into [this issue](https://github.com/segmentio/nightmare/issues/224) to find the fix.
+
+## Debugging the headless browser:
+
+See https://github.com/mfairchild365/the-axe-nightmare for a demo and debugging tips. The actual script to run the headless tests in SiteMaster is generated on the fly for each scan, so it can be difficult to debug. This script is located in the `tmp/` directory and includes the name of the worker. For example, `tmp/sitemaster_headless_default_compiled.js`. If the headless browser fails to run, you can manually run that script with the debugging instructions found in the-axe-nightmare project.
+
 
 # Step 6: Make sure it works!
 Go to the URL for the install and make sure it is functioning.
