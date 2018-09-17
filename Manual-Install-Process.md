@@ -41,7 +41,7 @@ Edit `config.inc.php`, be sure to include details about your base URL (if differ
 
 # Step 6: install packages for the headless browser
 
-This project uses nightmarejs for a headless browser. This will require that several packages be installed on the server in order to work.
+This project uses nightmarejs for a headless browser. The use of a headless browser is key for reliable and consistent results, as this is the only way to compile the rendered DOM and get the same data that an actual user would see in a browser. This will require that several packages be installed on the server in order to work.
 
 ## ubuntu
 (unknown, see centos as a reference)
