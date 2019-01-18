@@ -15,6 +15,17 @@ The following classes where renamed:
 * `wdn-pull-right` to `dcf-float-right`
 * `wdn-button` to `dcf-btn`
 
-## JavaScript Tag Placement
-Ino
+## Inline JavaScript Tag Placement
+In order to implement nonblocking JavaScript, new output controller methods have been added to allow inline JavaScript to be injected the bottom of the body or if necessary to the head.
 
+### loadScript($url, $type = "text/javascript", $appendToHead = FALSE)
+This method allows placement of src javascript tags. Note: Currently only supports `src` and `type` attributes.
+
+Old inline code
+```<script src="/path/to/javascript-file.js" type="text/javascript"></script>```
+
+New PHP code to inject to bottom of body
+```<?php $savvy->loadScript('/path/to/javascript-file.js'); ?>```
+
+## loadScriptDeclaration($content, = "text/javascript", $appendToHead = FALSE)
+This method allows placement of javascript code tags. Note: Currently only supports the `type` attribute.
