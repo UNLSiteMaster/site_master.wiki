@@ -23,41 +23,43 @@ This method allows placement of src javascript tags. Note: Currently only suppor
 
 Old inline code
 
-```<script src="/path/to/javascript-file.js" type="text/javascript"></script>```
+    <script src="/path/to/javascript-file.js" type="text/javascript"></script>
 
 New PHP code to inject to bottom of body
 
-```<?php $savvy->loadScript('/path/to/javascript-file.js'); ?>```
+    <?php $savvy->loadScript('/path/to/javascript-file.js'); ?>
 
 ### loadScriptDeclaration($content, = "text/javascript", $appendToHead = FALSE)
 This method allows placement of javascript code tags. Note: Currently only supports the `type` attribute.
 
 Old inline code
 
-```<script type="text/javascript">alert('hello');</script>```
+    <script type="text/javascript">alert('hello');</script>
 
 New PHP code to inject to bottom of body
 
-```<?php $savvy->loadScript("alert('hello');"); ?>```
+    <?php $savvy->loadScript("alert('hello');"); ?>
 
 In order for these script tags to render in your theme you need to add the following your theme core controller.
 
 In your head markup add:
 
     <?php
-    // Render any dynamic src scripts loaded for page
-    $savvy->renderScripts($savvy->getScripts($savvy::SCRIPT_LOCATION_HEAD));
-    // Render any dynamic head script declarartions loaded for page
-    $savvy->renderScriptDeclarations($savvy->getScriptDeclarations($savvy::SCRIPT_LOCATION_HEAD));
+      // Render any dynamic src scripts loaded for page
+      $savvy->renderScripts($savvy->getScripts($savvy::SCRIPT_LOCATION_HEAD));
+
+      // Render any dynamic head script declarartions loaded for page
+      $savvy->renderScriptDeclarations($savvy->getScriptDeclarations($savvy::SCRIPT_LOCATION_HEAD));
     ?>
 
 At the bottom of your body:
 
-```<?php
-  // Render any dynamic body src scripts loaded for page
-  $savvy->renderScripts($savvy->getScripts($savvy::SCRIPT_LOCATION_BODY));
-  // Render any dynamic body script declarartions loaded for page
-  $savvy->renderScriptDeclarations($savvy->getScriptDeclarations($savvy::SCRIPT_LOCATION_BODY));
-?>```
+    <?php
+      // Render any dynamic body src scripts loaded for page
+      $savvy->renderScripts($savvy->getScripts($savvy::SCRIPT_LOCATION_BODY));
+
+      // Render any dynamic body script declarartions loaded for page
+      $savvy->renderScriptDeclarations($savvy->getScriptDeclarations($savvy::SCRIPT_LOCATION_BODY));
+    ?>
 
 
