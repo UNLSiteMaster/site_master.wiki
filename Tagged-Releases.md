@@ -29,7 +29,7 @@ New PHP code to inject to bottom of body
 
     <?php $savvy->loadScript('/path/to/javascript-file.js'); ?>
 
-### loadScriptDeclaration($content, = "text/javascript", $appendToHead = FALSE)
+### loadScriptDeclaration($content, $type= "text/javascript", $appendToHead = FALSE)
 This method allows placement of javascript code tags. Note: Currently only supports the `type` attribute.
 
 Old inline code
