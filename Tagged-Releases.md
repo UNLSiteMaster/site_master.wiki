@@ -5,7 +5,7 @@ SiteMaster uses references to [Digital Campus Framework (DCF)](https://github.co
 This is the base version just prior to the first breaking changes.
 
 # [v0.1.1](https://github.com/UNLSiteMaster/site_master/releases/tag/v0.1.0)
-This release contains breaking changes to themes, if you've created a custom theme.  The theme fixes required changes be reflected in the foundation theme.  This theme is a good reference since it will be updated in each version.
+This release contains breaking changes to themes, which will only affect custom themes.  The theme fixes required to address these changes are reflected in the foundation theme.  This theme is a good reference since it will be always updated to handle such changes.
 
 ## Footer Div ID Renamed
 The footer div id was renamed from `footer` to `dcf-footer`.  This change requires renaming the reference in `www/js/core.js`.
