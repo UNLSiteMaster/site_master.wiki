@@ -1,5 +1,5 @@
 # Overview
-SiteMaster uses references to [Digital Campus Framework (DCF)](https://github.com/d-c-n/dcf). [Tagged releases](https://github.com/UNLSiteMaster/site_master/releases) have been added due to recent changes in the framework, which resulted in breaking changes. This page details breaking changes of each release version. 
+SiteMaster uses references to [Digital Campus Framework (DCF)](https://github.com/d-c-n/dcf). [Tagged releases](https://github.com/UNLSiteMaster/site_master/releases) have been added due to recent changes in the framework, which resulted in breaking changes. This page details the breaking changes of each release version. 
 
 # [v0.1.0](https://github.com/UNLSiteMaster/site_master/releases/tag/v0.1.0)
 This is the base version just prior to the first breaking changes.
