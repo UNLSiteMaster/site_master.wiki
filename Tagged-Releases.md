@@ -38,7 +38,7 @@ Old inline code
 
 New PHP code to inject to bottom of body
 
-    <?php $savvy->loadScript("alert('hello');"); ?>
+    <?php $savvy->loadScriptDeclaration("alert('hello');"); ?>
 
 In order for these script tags to render in your theme you need to add the following your theme core controller.
 
