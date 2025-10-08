@@ -8,7 +8,7 @@ Server Requirements
 * git
 * apache
 * composer (php package manager)
-* node (v7 and greater recommended) and npm
+* node v15.14.0 (v7 and greater may work as well) and npm
 
 The following php extensions are required
 * cli
